@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+input { border: 0px; background: rgb(255, 255, 255); color: rgb(47, 47, 47); font-size: 16px; }
+
+input:hover { }
+
+input:focus { }
+
+input::placeholder { color: rgba(182, 177, 201, 0.9); }
+
+input::selection { }
+
+#primer-hosted-input { }
+
+#primer-hosted-form.submitted input.error { }
+
+#primer-hosted-form.submitted input.error:hover { }
+
+#primer-hosted-form.submitted input.error:focus { }
+
+#primer-hosted-form.submitted input.error::placeholder { }
+
+#primer-hosted-form.submitted input.error::selection { }

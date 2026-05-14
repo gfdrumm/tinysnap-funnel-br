@@ -1,0 +1,19 @@
+# Python scripts de extração e diagnóstico
+*.py
+!extract_mhtml.py
+
+# Logs e temporários
+*.log
+*.tmp
+__pycache__/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (se houver)
+node_modules/

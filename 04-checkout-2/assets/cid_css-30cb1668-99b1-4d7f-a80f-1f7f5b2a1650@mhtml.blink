@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+.gpay-card-info-container.black, .gpay-button.black { outline: rgb(117, 117, 117) solid 1px; box-shadow: none; }
+
+.gpay-card-info-container.black.border-toggle, .gpay-button.black.border-toggle { outline: none; }
+
+.gpay-card-info-container.black.focus, .gpay-button.black.focus { outline: -webkit-focus-ring-color auto 1px; box-shadow: none; }
+
+.gpay-card-info-container.white, .gpay-button.white { outline: rgb(60, 64, 67) solid 1px; box-shadow: none; }
+
+.gpay-card-info-container.white.border-toggle, .gpay-button.white.border-toggle { outline: none; }
+
+.gpay-card-info-container.white.focus, .gpay-button.white.focus { outline: -webkit-focus-ring-color auto 1px; box-shadow: none; }

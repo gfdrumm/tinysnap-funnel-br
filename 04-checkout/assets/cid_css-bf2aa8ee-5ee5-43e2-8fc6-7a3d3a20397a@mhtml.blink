@@ -1,0 +1,3 @@
+@charset "utf-8";
+
+.gpay-button.black.long.en, .gpay-button.black.buy.en { background-image: url("https://www.gstatic.com/instantbuy/svg/dark/en.svg"); min-width: 152px; }

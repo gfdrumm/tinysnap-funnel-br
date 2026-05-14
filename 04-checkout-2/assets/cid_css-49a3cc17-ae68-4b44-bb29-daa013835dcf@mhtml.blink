@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; background-color: transparent; }
+
+body { overflow: hidden; font-family: sans-serif; }
+
+html, body, form, input { display: block; height: 100%; }
+
+input { font-size: 1rem; outline: none; width: 100%; }
+
+input::-webkit-credit-card-auto-fill-button { z-index: -1; opacity: 0; }
+
+.primer-dummy-input { position: absolute; left: -100%; bottom: 0px; opacity: 0; height: 2px; width: 2px; border: 0px; padding: 0px; }
