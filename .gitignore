@@ -17,3 +17,5 @@ Thumbs.db
 
 # Node (se houver)
 node_modules/
+
+.vercel

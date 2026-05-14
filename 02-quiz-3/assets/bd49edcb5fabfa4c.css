@@ -1,12 +1,12 @@
-@charset "utf-8";
+﻿@charset "utf-8";
 
-@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/_next/static/media/6fe53d21e6e7ebd8-s.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: local("Arial"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 
-@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/_next/static/media/8ebc6e9dde468c4a-s.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: local("Arial"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
 
-@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/_next/static/media/9e7b0a821b9dfcb4-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: local("Arial"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/_next/static/media/636a5ac981f94f8b-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: __Plus_Jakarta_Sans_646807; font-style: normal; font-weight: 200 800; font-display: swap; src: local("Arial"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 @font-face { font-family: __Plus_Jakarta_Sans_Fallback_646807; src: local("Arial"); ascent-override: 98.75%; descent-override: 21.12%; line-gap-override: 0%; size-adjust: 105.12%; }
 
@@ -14,9 +14,9 @@
 
 .__variable_646807 { --font-plus-jakarta-sans: "__Plus_Jakarta_Sans_646807","__Plus_Jakarta_Sans_Fallback_646807"; }
 
-@font-face { font-family: __DM_Sans_0d7163; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("/_next/static/media/7ab938503e4547a1-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: __DM_Sans_0d7163; font-style: normal; font-weight: 100 1000; font-display: swap; src: local("Arial"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-@font-face { font-family: __DM_Sans_0d7163; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("/_next/static/media/13971731025ec697-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: __DM_Sans_0d7163; font-style: normal; font-weight: 100 1000; font-display: swap; src: local("Arial"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 @font-face { font-family: __DM_Sans_Fallback_0d7163; src: local("Arial"); ascent-override: 94.37%; descent-override: 29.49%; line-gap-override: 0%; size-adjust: 105.12%; }
 
@@ -24,15 +24,15 @@
 
 .__variable_0d7163 { --font-dm-sans: "__DM_Sans_0d7163","__DM_Sans_Fallback_0d7163"; }
 
-@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/_next/static/media/1ba4bcc28d9acde5-s.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: local("Arial"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 
-@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/_next/static/media/3cca6a2fae6396cc-s.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: local("Arial"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
 
-@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/_next/static/media/af6b7096c023fb67-s.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: local("Arial"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
 
-@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/_next/static/media/7d87e5ac6ec6000d-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: local("Arial"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/_next/static/media/3be83a346553616c-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: __Mulish_9738f2; font-style: normal; font-weight: 200 1000; font-display: swap; src: local("Arial"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 @font-face { font-family: __Mulish_Fallback_9738f2; src: local("Arial"); ascent-override: 96.02%; descent-override: 23.89%; line-gap-override: 0%; size-adjust: 104.67%; }
 
@@ -40,11 +40,11 @@
 
 .__variable_9738f2 { --font-mulish: "__Mulish_9738f2","__Mulish_Fallback_9738f2"; }
 
-@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/_next/static/media/fb526027db1fc1ae-s.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: local("Times New Roman"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
 
-@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/_next/static/media/4da3161b738b07dd-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: local("Times New Roman"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/_next/static/media/af4bf8399d1aacdf-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: __Fraunces_eb41fe; font-style: normal; font-weight: 100 900; font-display: swap; src: local("Times New Roman"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 @font-face { font-family: __Fraunces_Fallback_eb41fe; src: local("Times New Roman"); ascent-override: 84.29%; descent-override: 21.98%; line-gap-override: 0%; size-adjust: 116.03%; }
 
