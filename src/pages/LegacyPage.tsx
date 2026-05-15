@@ -17,6 +17,8 @@ const routeMap: Record<string, string> = {
 const allowedExtensions = new Set(['jpg', 'jpeg', 'png', 'heic', 'heif']);
 const maxUploadSize = 25 * 1024 * 1024;
 const styleAssetSelector = 'img[src*="/02-quiz-2/assets/"]';
+const leadPreviewSelector = 'img[alt="Selected Baby Portrait"], img[src*="/03-lead-collection/assets/flower-field.png"]';
+const checkoutPreviewSelector = 'img[alt="Preview"], img[src*="/04-checkout/assets/flower-field.png"]';
 const generatingLoaderSelector = 'svg[data-ts-generating-loader="true"], svg.animate-spin-slow';
 const generatingLoaderCircumference = 2 * Math.PI * 32;
 const checkoutPlanSelector = '[data-testid="checkout-btn-plan"]';
@@ -225,6 +227,18 @@ function clearInitialLeadError(root: HTMLElement) {
     (child) => child instanceof HTMLElement && child.textContent?.trim().toLowerCase() === 'obrigatório',
   );
   staticError?.remove();
+}
+
+function getStylePreviewUrl(styleId: string | null) {
+  return styleId ? `/02-quiz-2/assets/${styleId}.png` : '/03-lead-collection/assets/flower-field.png';
+}
+
+function applySelectedStylePreview(root: HTMLElement, selector: string, styleId: string | null) {
+  const previewUrl = getStylePreviewUrl(styleId);
+  root.querySelectorAll<HTMLImageElement>(selector).forEach((image) => {
+    image.src = previewUrl;
+    image.classList.add('blur-[10px]');
+  });
 }
 
 function enableContinue(root: HTMLElement) {
@@ -522,6 +536,13 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
     if (pageId === 'lead') clearInitialLeadError(root);
     if (emailInput && funnel.email) emailInput.value = funnel.email;
   }, [funnel.email, location.pathname, pageId]);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (pageId === 'lead') applySelectedStylePreview(root, leadPreviewSelector, funnel.styleId);
+    if (pageId === 'checkout') applySelectedStylePreview(root, checkoutPreviewSelector, funnel.styleId);
+  }, [funnel.styleId, pageId]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
