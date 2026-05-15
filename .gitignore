@@ -21,3 +21,4 @@ dist/
 *.tsbuildinfo
 
 .vercel
+fb-tracking.txt
