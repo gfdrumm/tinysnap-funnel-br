@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { legacyPages, type LegacyPageId } from '../data/legacyPages';
 import { startGeneration } from '../services/generation';
 import { useFunnel } from '../context/FunnelContext';
+import { createEventId, getCheckoutUrl, trackMetaEvent } from '../services/metaTracking';
 
 const routeMap: Record<string, string> = {
   '/01-landing/index.html': '/',
@@ -54,6 +55,11 @@ const checkoutPlanDetails: Record<
     discountLabel: 'Desconto (65%)',
     discountValue: '-R$ 85,04',
   },
+};
+const checkoutPlanValues: Record<string, number> = {
+  month: 19.95,
+  twoMonths: 29.95,
+  threeMonths: 44.95,
 };
 
 function getUploadError(file: File) {
@@ -446,6 +452,10 @@ function setGeneratingProgress(root: HTMLElement | null, progress: number) {
   }
 }
 
+function getPlanValue(plan: string) {
+  return checkoutPlanValues[plan] ?? checkoutPlanValues.month;
+}
+
 export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
   const source = legacyPages[pageId];
   const rootRef = useRef<HTMLDivElement>(null);
@@ -453,6 +463,8 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
   const navigate = useNavigate();
   const location = useLocation();
   const funnel = useFunnel();
+  const funnelRef = useRef(funnel);
+  funnelRef.current = funnel;
 
   useLayoutEffect(() => {
     document.title = source.title;
@@ -671,31 +683,59 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
     applyCheckoutOrderSummary(root, funnel.selectedPlan);
   }, [funnel.selectedPlan, pageId]);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLDivElement>) => {
-    const input = event.target as HTMLInputElement;
-    if (input.type !== 'file') return;
-
-    const file = input.files?.[0];
+  useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!file || !root) return;
+    if (!root || pageId !== 'upload') return;
 
-    const error = getUploadError(file);
-    if (error) {
-      setError(root, 'ts-upload-error', error);
-      input.value = '';
-      funnel.setPhoto(null);
-      return;
-    }
+    const input = root.querySelector<HTMLInputElement>('#quizFileInput');
+    if (!input) return;
 
-    setError(root, 'ts-upload-error', '');
-    funnel.setPhoto({
-      name: file.name,
-      size: file.size,
-      type: file.type,
-      lastModified: file.lastModified,
-    });
-    enableContinue(root);
-  };
+    const handleChange = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const error = getUploadError(file);
+      if (error) {
+        setError(root, 'ts-upload-error', error);
+        input.value = '';
+        funnelRef.current.setPhoto(null);
+        return;
+      }
+
+      setError(root, 'ts-upload-error', '');
+      funnelRef.current.setPhoto({
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        lastModified: file.lastModified,
+      });
+      enableContinue(root);
+
+      const uploadContainer = input.closest<HTMLElement>('[role="button"]');
+      if (!uploadContainer) return;
+
+      uploadContainer.style.position = 'relative';
+      uploadContainer.querySelector('.ts-upload-overlay')?.remove();
+
+      const overlay = document.createElement('div');
+      overlay.className = 'ts-upload-overlay';
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      overlay.innerHTML = '<div class="ts-upload-spinner"></div>';
+      uploadContainer.appendChild(overlay);
+
+      window.setTimeout(() => {
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        window.setTimeout(() => overlay.remove(), 200);
+      }, 600);
+    };
+
+    input.addEventListener('change', handleChange);
+    return () => {
+      input.removeEventListener('change', handleChange);
+    };
+  }, [pageId]);
 
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
     if (pageId !== 'lead') return;
@@ -713,7 +753,43 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
 
     setError(root, 'ts-lead-error', '');
     funnel.setEmail(email);
+    trackMetaEvent('Lead', {
+      eventId: createEventId('Lead'),
+      email,
+      customData: {
+        content_name: 'Maquina do Tempo lead',
+        content_category: 'baby portrait funnel',
+      },
+    });
     navigate('/checkout');
+  };
+
+  const redirectToExternalCheckout = () => {
+    const plan = funnelRef.current.selectedPlan;
+    const value = getPlanValue(plan);
+    const email = funnelRef.current.email;
+
+    trackMetaEvent('InitiateCheckout', {
+      eventId: createEventId('InitiateCheckout'),
+      email,
+      customData: {
+        currency: 'BRL',
+        value,
+        content_name: checkoutPlanDetails[plan]?.label ?? checkoutPlanDetails.month.label,
+        content_category: 'baby portrait plan',
+        content_ids: [plan],
+        num_items: 1,
+        plan,
+      },
+    });
+
+    const checkoutUrl = getCheckoutUrl({ email, plan, value, currency: 'BRL' });
+    if (checkoutUrl) {
+      window.location.assign(checkoutUrl);
+      return;
+    }
+
+    window.alert('Checkout indisponivel. Configure VITE_CHECKOUT_URL para continuar.');
   };
 
   const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -783,6 +859,14 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
 
       const isUnlockGalleryButton = normalizedClickedText.includes('desbloquear') && normalizedClickedText.includes('galeria');
       const checkoutRoute = cleanPath(anchor?.getAttribute('href') ?? button?.getAttribute('onclick')?.match(/['"]([^'"]+\.html)['"]/)?.[1] ?? inlineRoute);
+      if (isUnlockGalleryButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.nativeEvent.stopImmediatePropagation();
+        redirectToExternalCheckout();
+        return;
+      }
+
       if (checkoutRoute === '/checkout/2' && !isUnlockGalleryButton) {
         event.preventDefault();
         event.stopPropagation();
@@ -807,7 +891,7 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
         : pageId === 'style' && isContinue
           ? '/quiz/criando'
           : pageId === 'checkout' && isContinue
-            ? '/checkout/2'
+            ? 'external-checkout'
             : pageId === 'checkout2' && /Finalizar Pedido/i.test(clickedText)
               ? 'payment'
               : null;
@@ -821,6 +905,11 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
 
     if (nextRoute === 'payment') {
       window.alert('Obrigado pelo seu interesse! Esta é uma demonstração do funil.');
+      return;
+    }
+
+    if (nextRoute === 'external-checkout') {
+      redirectToExternalCheckout();
       return;
     }
 
@@ -854,7 +943,6 @@ export function LegacyPage({ pageId }: { pageId: LegacyPageId }) {
       ref={rootRef}
       className="legacy-page"
       onClickCapture={handleClick}
-      onChange={handleFileChange}
       onSubmit={handleSubmit}
       dangerouslySetInnerHTML={{ __html: source.html }}
     />

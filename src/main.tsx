@@ -3,10 +3,24 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './styles.css';
 import { FunnelProvider } from './context/FunnelContext';
 import { LegacyPage } from './pages/LegacyPage';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { trackPageView } from './services/metaTracking';
+
+function MetaPageViewTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView();
+  }, [location.pathname]);
+
+  return null;
+}
 
 createRoot(document.getElementById('root')!).render(
   <FunnelProvider>
     <BrowserRouter>
+      <MetaPageViewTracker />
       <Routes>
         <Route path="/" element={<LegacyPage pageId="landing" />} />
         <Route path="/quiz" element={<LegacyPage pageId="upload" />} />
