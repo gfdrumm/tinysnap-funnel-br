@@ -1,60 +1,8 @@
 {
-  "routes": [
+  "rewrites": [
     {
-      "src": "/",
-      "dest": "/01-landing/index.html"
-    },
-    {
-      "src": "/quiz",
-      "dest": "/02-quiz-1/index.html"
-    },
-    {
-      "src": "/quiz/estilo",
-      "dest": "/02-quiz-2/index.html"
-    },
-    {
-      "src": "/quiz/criando",
-      "dest": "/02-quiz-3/index.html"
-    },
-    {
-      "src": "/lead",
-      "dest": "/03-lead-collection/index.html"
-    },
-    {
-      "src": "/checkout",
-      "dest": "/04-checkout/index.html"
-    },
-    {
-      "src": "/checkout/2",
-      "dest": "/04-checkout-2/index.html"
-    },
-    {
-      "src": "/01-landing/(.*)",
-      "dest": "/01-landing/$1"
-    },
-    {
-      "src": "/02-quiz-1/(.*)",
-      "dest": "/02-quiz-1/$1"
-    },
-    {
-      "src": "/02-quiz-2/(.*)",
-      "dest": "/02-quiz-2/$1"
-    },
-    {
-      "src": "/02-quiz-3/(.*)",
-      "dest": "/02-quiz-3/$1"
-    },
-    {
-      "src": "/03-lead-collection/(.*)",
-      "dest": "/03-lead-collection/$1"
-    },
-    {
-      "src": "/04-checkout/(.*)",
-      "dest": "/04-checkout/$1"
-    },
-    {
-      "src": "/04-checkout-2/(.*)",
-      "dest": "/04-checkout-2/$1"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

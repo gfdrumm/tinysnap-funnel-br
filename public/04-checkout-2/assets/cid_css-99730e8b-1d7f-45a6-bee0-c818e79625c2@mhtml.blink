@@ -1,0 +1,39 @@
+@charset "utf-8";
+
+.gpay-card-info-container { padding: 0px; position: relative; min-width: 240px; height: 40px; min-height: 40px; border-radius: 4px; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 1px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; cursor: pointer; border: 0px; }
+
+.gpay-card-info-container.black, .gpay-card-info-animation-container.black { background-color: rgb(0, 0, 0); box-shadow: none; outline: rgb(117, 117, 117) solid 1px; }
+
+.gpay-card-info-container.white, .gpay-card-info-animation-container.white { background-color: rgb(255, 255, 255); outline: rgb(60, 64, 67) solid 1px; }
+
+.gpay-card-info-container.black.border-inset, .gpay-card-info-animation-container.black.border-inset { outline-offset: -1px; }
+
+.gpay-card-info-container.white.border-inset, .gpay-card-info-animation-container.white.border-inset { outline-offset: -1px; }
+
+.gpay-card-info-container.black.border-toggle, .gpay-card-info-animation-container.black.border-toggle { outline: none; }
+
+.gpay-card-info-container.white.border-toggle, .gpay-card-info-animation-container.white.border-toggle { outline: none; }
+
+.gpay-card-info-container.black.active { background-color: rgb(95, 99, 104); }
+
+.gpay-card-info-container.black.hover, .gpay-card-info-animation-container.black.hover { background-color: rgb(60, 64, 67); }
+
+.gpay-card-info-container.white.active { background-color: rgb(255, 255, 255); }
+
+.gpay-card-info-container.white.focus { box-shadow: rgb(232, 232, 232) 0px 1px 1px 0px, rgb(232, 232, 232) 0px 1px 3px; }
+
+.gpay-card-info-container.white.hover, .gpay-card-info-animation-container.white.hover { background-color: rgb(248, 248, 248); }
+
+.gpay-card-info-container.color-scheme-default { color-scheme: light dark; }
+
+.gpay-card-info-iframe { border: 0px; display: block; height: 100%; margin: auto; max-width: 100%; width: 240px; pointer-events: none; }
+
+.gpay-card-info-container-fill .gpay-card-info-iframe { position: absolute; top: 0px; height: 100%; width: 100%; }
+
+.gpay-card-info-container-fill, .gpay-card-info-container-fill > .gpay-card-info-container { width: 100%; height: inherit; }
+
+.gpay-card-info-container-fill .gpay-card-info-placeholder-container { align-items: center; justify-content: center; width: 100%; padding-top: 3px; box-sizing: border-box; overflow: hidden; }
+
+.gpay-card-info-container-fill .gpay-card-info-placeholder-svg-container { position: relative; width: 60%; height: inherit; max-height: 80%; margin-right: -20%; }
+
+.gpay-card-info-container-fill .gpay-card-info-placeholder-svg-container > svg { position: absolute; left: 0px; height: 100%; max-width: 100%; }

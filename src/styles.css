@@ -1,0 +1,138 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f5f5e1;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+.legacy-page {
+  min-height: 100vh;
+}
+
+.ts-hidden {
+  display: none;
+}
+
+.ts-upload-error,
+.ts-lead-error {
+  color: #ff0000;
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 4px;
+}
+
+.ts-selected-style {
+  border-color: #90119b !important;
+  outline: 0;
+}
+
+.ts-selected-style-label {
+  background: #90119b !important;
+  color: #fff !important;
+  box-shadow: 0 2px 16px 0 rgba(90, 33, 131, 0.24) !important;
+  backdrop-filter: blur(4px);
+}
+
+.ts-checkout-plan-card {
+  cursor: pointer;
+}
+
+.ts-checkout-plan-card:focus-visible {
+  outline: 3px solid rgba(255, 56, 136, 0.35);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.ts-checkout-plan-body {
+  border-color: #edf9f6 !important;
+  background: #edf9f6 !important;
+}
+
+.ts-checkout-plan-radio {
+  border-color: #8c8c8c !important;
+  position: static;
+}
+
+.ts-checkout-plan-radio::before {
+  content: none !important;
+}
+
+.ts-selected-checkout-plan .ts-checkout-plan-body {
+  border-color: #ff3888 !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+
+.ts-selected-checkout-plan .ts-checkout-plan-radio {
+  border-color: #ff3888 !important;
+  background: #ff3888 !important;
+  position: relative;
+}
+
+.ts-selected-checkout-plan .ts-checkout-plan-radio::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 9px;
+  width: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: #fff;
+}
+
+.ts-clickable-role {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ts-clickable-role:focus-visible,
+.ts-faq-button:focus-visible {
+  outline: 3px solid rgba(90, 33, 131, 0.24);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.ts-clickable-role:active,
+.ts-checkout-plan-card:active,
+.ts-faq-button:active {
+  transform: translateY(1px);
+}
+
+.ts-faq-item {
+  overflow: hidden;
+}
+
+.ts-faq-content {
+  color: #555;
+  font-size: 15px;
+  line-height: 22px;
+  padding: 0 0 18px;
+}
+
+.ts-faq-item[data-state="open"] .accordion-icon-closed {
+  display: none;
+}
+
+.ts-faq-item[data-state="open"] .accordion-icon-open {
+  display: block;
+}
+
+.ts-faq-item[data-state="closed"] .accordion-icon-open {
+  display: none;
+}

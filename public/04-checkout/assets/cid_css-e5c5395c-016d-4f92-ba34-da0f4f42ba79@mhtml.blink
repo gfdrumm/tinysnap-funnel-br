@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+.gpay-button { background-origin: content-box; background-position: center center; background-repeat: no-repeat; background-size: contain; border: 0px; border-radius: 4px; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 1px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; cursor: pointer; height: 40px; min-height: 40px; padding: 12px 24px 10px; width: 240px; }
+
+.gpay-button.gpay-button-size-match-height.black, .gpay-button.gpay-button-size-match-height.white, .gpay-button-fill > .gpay-button.gpay-button-size-match-height.white, .gpay-button-fill > .gpay-button.gpay-button-size-match-height.black { box-sizing: border-box; padding: 0px; height: 42.5%; min-height: auto; outline: none; background-color: transparent; }
+
+.gpay-button-fill.gpay-button-container-size-match-height { height: 100%; }
+
+.gpay-button.black { background-color: rgb(0, 0, 0); box-shadow: none; }
+
+.gpay-button.white { background-color: rgb(255, 255, 255); }
+
+.gpay-button.black.border-inset, .gpay-button.black.border-inset { outline-offset: -1px; }
+
+.gpay-button.white.border-inset, .gpay-button.white.border-inset { outline-offset: -1px; }
+
+.gpay-button.short, .gpay-button.plain { min-width: 90px; width: 160px; }
+
+.gpay-button.black.short, .gpay-button.black.plain { background-image: url("https://www.gstatic.com/instantbuy/svg/dark_gpay.svg"); }
+
+.gpay-button.white.short, .gpay-button.white.plain { background-image: url("https://www.gstatic.com/instantbuy/svg/light_gpay.svg"); }
+
+.gpay-button.black.short.pay-securely, .gpay-button.black.plain.pay-securely { background-image: url("https://www.gstatic.com/instantbuy/svg/dark_gpay_with_secure_icon.svg"); padding: 10px 24px 9px; }
+
+.gpay-button.white.short.pay-securely, .gpay-button.white.plain.pay-securely { background-image: url("https://www.gstatic.com/instantbuy/svg/light_gpay_with_secure_icon.svg"); padding: 10px 24px 9px; }
+
+.gpay-button.black.active { background-color: rgb(95, 99, 104); }
+
+.gpay-button.black.hover { background-color: rgb(60, 64, 67); }
+
+.gpay-button.white.active { background-color: rgb(255, 255, 255); }
+
+.gpay-button.white.focus { box-shadow: rgb(232, 232, 232) 0px 1px 1px 0px, rgb(232, 232, 232) 0px 1px 3px; }
+
+.gpay-button.white.hover { background-color: rgb(248, 248, 248); }
+
+.gpay-button-fill, .gpay-button-fill > .gpay-button.white, .gpay-button-fill > .gpay-button.black { width: 100%; height: inherit; }
+
+.gpay-button-fill > .gpay-button.white, .gpay-button-fill > .gpay-button.black { padding: 12px 15% 10px; }
+
+.gpay-button.donate, .gpay-button.book, .gpay-button.checkout, .gpay-button.subscribe, .gpay-button.pay, .gpay-button.order { padding: 9px 24px; }
+
+.gpay-button-fill > .gpay-button.donate, .gpay-button-fill > .gpay-button.book, .gpay-button-fill > .gpay-button.checkout, .gpay-button-fill > .gpay-button.order, .gpay-button-fill > .gpay-button.pay, .gpay-button-fill > .gpay-button.subscribe { padding: 9px 15%; }

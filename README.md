@@ -1,4 +1,4 @@
-# TinySnap Funnel - PT-BR
+# Maquina do Tempo Funnel - PT-BR
 
 Funil de vendas traduzido e adaptado para o Brasil. Design pronto para deploy estático no Vercel.
 
@@ -8,7 +8,7 @@ Funil de vendas traduzido e adaptado para o Brasil. Design pronto para deploy es
 
 - **7 páginas traduzidas** para português brasileiro
 - **Tom casual e simples** - frases curtas, palavras fáceis
-- **Todas as imagens locais** - não depende mais do servidor TinySnap
+- **Todas as imagens locais** - não depende mais do servidor Maquina do Tempo
 - **Design responsivo** - funciona no celular e desktop
 - **Vercel.json configurado** - rotas prontas para deploy
 
@@ -51,7 +51,7 @@ O quiz de upload é **frontend apenas**. A foto não vai para lugar nenhum e nã
 Para funcionar:
 1. Backend para receber e processar imagens
 2. Integração com API de IA (Midjourney, DALL-E, Stable Diffusion, etc.)
-3. Ou contratar um serviço pronto como o TinySnap original
+3. Ou contratar um serviço pronto como o Maquina do Tempo original
 
 ### Autenticação
 Não existe login/senha. O botão "Entrar" no header não funciona.
